@@ -55,7 +55,7 @@ All measured values are from one production-representative V1.0 board. See [Osci
 | Input current, output off (after UVLO) | Approximately 100 µA to 160 µA | Calculated |
 | Reverse polarity protection | None. Do not reverse the input connections. | Datasheet (IN absolute minimum −0.3 V) |
 
-After a thermal shutdown, the board restarts quickly once power is cycled. In testing, heat spread from the device into the board's copper planes efficiently, without a long wait necessary before restarting.
+After a thermal shutdown, the board restarts quickly once power is cycled. In testing, heat spreads from the QFN package into the board's copper planes efficiently, a long wait isn't necessary before restarting.
 
 ---
 
@@ -103,9 +103,9 @@ Connect the eFuse IN pads to the VLDO V2.1 output, and the eFuse OUT pads to the
 
 The H3 pins 1–2 setting (output turns off at 12.33 V, measured) may also be useful with a 12 V USB-C PD supply.
 
-Some users have reported that a USB-C PD negotiation can occasionally produce a voltage spike above 12.0 V, and that RF interference can affect a PD supply can also cause voltage spikes above 12.0 V during use. The eFuse turns its output off when VIN rises above the OVLO threshold.
+Some users have reported that a USB-C PD negotiation can occasionally produce a voltage spike above 12.0 V, and that RF interference can also cause voltage spikes above 12.0 V during use. The eFuse turns its output off when VIN rises above the OVLO threshold, potentially useful for this application.
 
-Before use, check that the output regulation of your USB-C PD device stays within the measured thresholds. Variation in the supply voltage could turn the eFuse output off.
+Before use, check that the output regulation of your USB-C PD device stays within the measured thresholds - variations (and ringing) in the supply voltage could turn the eFuse output off.
 
 ---
 
