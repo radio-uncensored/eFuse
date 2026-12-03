@@ -13,7 +13,7 @@ The M9OMS eFuse V1.0 is a 34.7 mm × 22.3 mm protection board based on the Texas
 
 It adds <15 mV of voltage drop per ampere of load current (measured) - minimising the impact on the performance of the VLDO V2.1.
 
-> **Status: in testing, not yet released.** The board will be released after further tests have been completed. Release news will be posted at [m9oms.com](https://m9oms.com).
+> **Status: in testing, not yet released.** The board will be released after further tests have been completed. Release be posted on Groups Io and [m9oms.com](https://m9oms.com).
 
 ---
 
@@ -122,4 +122,4 @@ Before use, check that the output regulation of your USB-C PD device stays withi
 
 ## Availability
 
-The eFuse V1.0 is in testing and not yet available. Release news will be posted at [m9oms.com](https://m9oms.com).
+The eFuse V1.0 is in testing and not yet available. Release be posted on Groups Io and [m9oms.com](https://m9oms.com).
