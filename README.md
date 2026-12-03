@@ -11,7 +11,7 @@ The M9OMS eFuse V1.0 is a 34.7 mm × 22.3 mm protection board based on the Texas
 - **Overvoltage lockout (OVLO)** with three selectable settings, matched to the 9 V, 12 V and 13.8 V outputs of the [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator).
 - **Undervoltage lockout (UVLO)** with three selectable settings, which can be left at the lowest setting if not needed.
 
-It adds approximately 13 mV of voltage drop per ampere of load current (measured), so it has little effect on the low dropout performance of the VLDO V2.1.
+It adds approximately 15 mV of voltage drop per ampere of load current (measured) - minimising the impact on the performance of the VLDO V2.1.
 
 > **Status: in testing, not yet released.** The board will be released after further tests have been completed. Release news will be posted at [m9oms.com](https://m9oms.com).
 
@@ -19,11 +19,11 @@ It adds approximately 13 mV of voltage drop per ampere of load current (measured
 
 ## Background
 
-The [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator) is a very low dropout linear regulator for QRP radios. It was designed by M9OMS and tested with the help of CR7BTQ and KC7XE. Its popularity led to questions from users about current limiting.
+The [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator) is a very low dropout linear regulator for QRP radios. Its popularity led to questions from users about current limiting.
 
-The QRP Labs QMX manual does not state that a current limit is necessary, except when powering up a new build for the first time. However, some members of the community recommend a current limit to protect the QMX during a fault, or at least to reduce the damage a fault can cause.
+The QRP Labs QMX manual does not state that a current limit is necessary, except when powering up a new build for the first time. However, some members of the community requested a current limit to protect the QMX during a fault, or at least to reduce the damage a fault can cause.
 
-The eFuse was designed mainly to provide this overcurrent protection. One design aim was that it must not noticeably affect the low voltage drop and low dropout voltage of the VLDO V2.1. N2VGU identified the Texas Instruments TPS25970L, which has a very low ON resistance (RON, 9.8 mΩ typical), so it adds very little voltage drop.
+The eFuse was designed mainly to provide this overcurrent protection. One design aim was that it must not noticeably affect the low voltage drop and low dropout voltage of the VLDO V2.1. Don, N2VGU identified the Texas Instruments TPS25970L, which has a very low ON resistance (RON, 9.8 mΩ typical), theoretically having a minimal impact on voltage drop.
 
 The OVLO and UVLO settings were chosen to match the three output voltage settings of the VLDO V2.1 (9 V, 12 V and 13.8 V).
 
@@ -55,7 +55,7 @@ All measured values are from one production-representative V1.0 board. See [Osci
 | Input current, output off (after UVLO) | Approximately 100 µA to 160 µA | Calculated |
 | Reverse polarity protection | None. Do not reverse the input connections. | Datasheet (IN absolute minimum −0.3 V) |
 
-After a thermal shutdown, the board restarts quickly once power is cycled. In testing, heat spread from the device into the board's copper planes efficiently, so there was no long cooling wait before restarting.
+After a thermal shutdown, the board restarts quickly once power is cycled. In testing, heat spread from the device into the board's copper planes efficiently, without a long wait necessary before restarting.
 
 ---
 
@@ -97,15 +97,15 @@ Each setting is selected by placing a jumper on header H2, H3 or H4, or by leavi
 
 ### With the M9OMS VLDO V2.1
 
-Connect the eFuse IN pads to the VLDO V2.1 output, and the eFuse OUT pads to the radio. Set H3 to the OVLO setting that matches the VLDO output voltage (see the H3 table above). OVLO then turns the output off if the regulator output rises above its normal value, for example because of a regulator fault.
+Connect the eFuse IN pads to the VLDO V2.1 output, and the eFuse OUT pads to the radio. Set H3 to the OVLO setting that matches the VLDO output voltage (see the H3 table above). OVLO then turns the output off if the regulator output rises above its set point.
 
 ### With a USB-C PD supply
 
 The H3 pins 1–2 setting (output turns off at 12.33 V, measured) may also be useful with a 12 V USB-C PD supply.
 
-Some users have reported that a USB-C PD negotiation can occasionally produce a voltage spike above 12.0 V, and that RF interference (RFI) or common-mode currents can affect a PD supply and cause voltage spikes above 12.0 V. The eFuse turns its output off when VIN rises above the OVLO threshold.
+Some users have reported that a USB-C PD negotiation can occasionally produce a voltage spike above 12.0 V, and that RF interference can affect a PD supply can also cause voltage spikes above 12.0 V. The eFuse turns its output off when VIN rises above the OVLO threshold.
 
-Before using it this way, check that the output regulation of your USB-C PD device stays within the measured thresholds. Otherwise, normal variation in the supply voltage could turn the eFuse output off.
+Before using it this way, check that the output regulation of your USB-C PD device stays within the measured thresholds. Else, variation in the supply voltage could turn the eFuse output off.
 
 ---
 
@@ -119,7 +119,6 @@ Before using it this way, check that the output regulation of your USB-C PD devi
 ## Acknowledgements
 
 - **N2VGU**, for identifying the Texas Instruments TPS25970L for this design.
-- **CR7BTQ** and **KC7XE**, for their help testing the M9OMS VLDO V2.1, which led to this board.
 
 ## Availability
 
