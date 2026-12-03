@@ -27,7 +27,7 @@ The eFuse was designed mainly to provide this overcurrent protection. One design
 
 The OVLO and UVLO settings were chosen to match the three output voltage settings of the VLDO V2.1 (9 V, 12 V and 13.8 V).
 
-The first release is a standalone board. Existing VLDO V2.1 users can add it to their setup, and it can also be used on its own with a USB-C PD supply (see [Applications](#applications)). It may be integrated into a future VLDO revision.
+The first release is a standalone board. Existing VLDO V2.1 users can add it to their setup, and it can also be used on its own with a USB-C PD supply (see [Applications](#applications)). It may be integrated into a future VLDO V3 revision.
 
 ---
 
@@ -103,9 +103,9 @@ Connect the eFuse IN pads to the VLDO V2.1 output, and the eFuse OUT pads to the
 
 The H3 pins 1–2 setting (output turns off at 12.33 V, measured) may also be useful with a 12 V USB-C PD supply.
 
-Some users have reported that a USB-C PD negotiation can occasionally produce a voltage spike above 12.0 V, and that RF interference can affect a PD supply can also cause voltage spikes above 12.0 V. The eFuse turns its output off when VIN rises above the OVLO threshold.
+Some users have reported that a USB-C PD negotiation can occasionally produce a voltage spike above 12.0 V, and that RF interference can affect a PD supply can also cause voltage spikes above 12.0 V during use. The eFuse turns its output off when VIN rises above the OVLO threshold.
 
-Before using it this way, check that the output regulation of your USB-C PD device stays within the measured thresholds. Else, variation in the supply voltage could turn the eFuse output off.
+Before use, check that the output regulation of your USB-C PD device stays within the measured thresholds. Variation in the supply voltage could turn the eFuse output off.
 
 ---
 
