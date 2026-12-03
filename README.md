@@ -23,7 +23,7 @@ The [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator) is
 
 The QRP Labs QMX manual does not state that a current limit is necessary, except when powering up a new build for the first time. However, some members of the community requested a current limit to protect the QMX during a fault, or at least to reduce the damage a fault can cause.
 
-The eFuse was designed mainly to provide this overcurrent protection. One design aim was that it must not noticeably affect the low voltage drop and low dropout voltage of the VLDO V2.1. Don, N2VGU identified the Texas Instruments TPS25970L, which has a very low ON resistance (RON, 9.8 mΩ typical), theoretically having a minimal impact on voltage drop.
+The eFuse was designed mainly to provide this overcurrent protection. One design aim was that it must not noticeably affect the low voltage drop and low dropout voltage of the VLDO V2.1. Don, N2VGU identified the Texas Instruments TPS25970L, which has a very low ON resistance (9.8 mΩ typical), theoretically having a minimal impact on voltage drop.
 
 The OVLO and UVLO settings were chosen to match the three output voltage settings of the VLDO V2.1 (9 V, 12 V and 13.8 V).
 
