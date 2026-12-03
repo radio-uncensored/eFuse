@@ -329,7 +329,7 @@ Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trac
 
 - **Single board:** all captures were taken on one production-representative V1.0 board. Results from other boards may differ within component tolerances.
 - **Threshold readings:** the measured thresholds are Vmax (CH1) readings. Vmax includes trace noise, so each reading is approximate. The step size of the bench power supply's fine control was not recorded.
-- **Bench power supply:** the QJE PS3005 output shows ringing in several captures. **Captures with visible ringing on VIN will be repeated with a different bench power supply**, to find whether the ringing comes from the supply or from the eFuse.
+- **Bench power supply:** the QJE PS3005 output shows ringing in several captures. **Captures with visible ringing on VIN will be repeated with a different bench power supply**, to find whether the ringing comes from the supply or from the eFuse. Increased noise at higher currents is a known characteristic of this power supply - repeating a few additional measurements will help to confirm this power supply as the source.
 - **Electronic load:** the low-cost electronic load's current setting accuracy has not been verified. This is why the current limit thresholds will be measured again in a separate document. In the OVLO and UVLO captures, the load did not visibly affect the VOUT trace at the vertical scales used.
 - **Probe grounding:** the long probe ground lead adds inductance to the measurement, which can add ringing to fast edges.
 - **Approximate times:** apart from the ILIM cursor measurements, all times on this page are approximations read from the graticule. The point at which VOUT "reaches its final level" is a visual judgement.
