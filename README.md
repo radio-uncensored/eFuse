@@ -11,7 +11,7 @@ The M9OMS eFuse V1.0 is a 34.7 mm × 22.3 mm protection board based on the Texas
 - **Overvoltage lockout (OVLO)** with three selectable settings, matched to the 9 V, 12 V and 13.8 V outputs of the [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator).
 - **Undervoltage lockout (UVLO)** with three selectable settings, which can be left at the lowest setting if not needed.
 
-It adds approximately 15 mV of voltage drop per ampere of load current (measured) - minimising the impact on the performance of the VLDO V2.1.
+It adds <15 mV of voltage drop per ampere of load current (measured) - minimising the impact on the performance of the VLDO V2.1.
 
 > **Status: in testing, not yet released.** The board will be released after further tests have been completed. Release news will be posted at [m9oms.com](https://m9oms.com).
 
