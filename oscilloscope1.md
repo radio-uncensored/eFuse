@@ -24,7 +24,7 @@ The current limit thresholds are not characterised on this page. They will be me
 - **Oscilloscope:** Rigol DHO804.
 - **Bandwidth limit:** none enabled (full instrument bandwidth).
 - **Probes:** 10x passive probes with hook tips and the long probe ground lead. Two probes were connected to the board at the same time, so ground springs could not be used.
-- **Channels:** CH1 (yellow) = VOUT. CH2 (blue) = VIN. Captures with "B1" or "A0" at the end of an ILIM or UVLO file name show CH1 only.
+- **Channels:** CH1 (yellow) = VOUT. CH2 (blue) = VIN.
 - **Coupling:** DC coupling on both channels.
 - **Vertical and horizontal scales:** adjusted for each capture to show the event clearly. Read the scale settings shown on each capture.
 - **Measurements shown on the captures:** Vmax (CH1) is the oscilloscope's automatic maximum voltage measurement of VOUT. Time intervals are given only where cursors were used. All other times on this page are approximations read from the graticule.
