@@ -57,13 +57,13 @@ The datasheet gives a typical overvoltage lockout response time (tOVLO) of 1.2 �
 
 [![OVLO rising threshold capture, H3 open, 0.1 A load, VOUT turns off at 9.52 V](captures/OVLO9TRIP0.png)](captures/OVLO9TRIP0.png)
 
-VOUT turns off at **9.52 V** (Vmax, CH1). VOUT reaches its final level approximately 135 µs after the trigger point. VIN shows brief ringing at the moment of turn-off.
+VOUT turns off at **9.52 V** (Vmax, CH1). VOUT reaches its final level approximately 135 µs after the trigger point. VIN shows brief ringing at the moment of turn-off. VOUT appears clean at this resolution.
 
 #### OVLO12TRIP0 — rising threshold, H3 pins 1–2, 0.1 A load
 
 [![OVLO rising threshold capture, H3 pins 1–2, 0.1 A load, VOUT turns off at 12.33 V](captures/OVLO12TRIP0.png)](captures/OVLO12TRIP0.png)
 
-VOUT turns off at **12.33 V** (Vmax, CH1). VOUT reaches its final level approximately 150 µs after the trigger point. VIN shows brief ringing at the moment of turn-off.
+VOUT turns off at **12.33 V** (Vmax, CH1). VOUT reaches its final level approximately 150 µs after the trigger point. VIN shows brief ringing at the moment of turn-off. VOUT appears clean at this resolution.
 
 #### OVLO14TRIP0 — rising threshold, H3 pins 2–3, 0.1 A load
 
@@ -95,7 +95,7 @@ The output turns on again at **11.27 V** (Vmax, CH1). VOUT is still rising at th
 
 [![OVLO falling threshold capture, H3 pins 1–2, no load, showing ringing on VIN and VOUT shortly after turn-on](captures/OVLO12RECOVERDIST0.png)](captures/OVLO12RECOVERDIST0.png)
 
-A repeat of the capture above. The output turns on again at **11.24 V** (Vmax, CH1). Approximately 0.4 ms after the trigger point, VIN shows a burst of ringing, and a disturbance appears on VOUT at the same time. The source of this ringing has not been identified. It will be captured again with a different bench power supply, to find whether it comes from the supply or from the eFuse.
+A repeat of the capture above. The output turns on again at **11.24 V** (Vmax, CH1). Approximately 0.4 ms after the trigger point, VIN shows a burst of ringing, and a smaller disturbance appears on VOUT at the same time. The source of this ringing has not been identified. It will be captured again with a different bench power supply, to determine whether it an improves power supply reduces the amplitude.
 
 #### OVLO14RECOVER0 — falling threshold, H3 pins 2–3, no load
 
@@ -127,13 +127,13 @@ The measured falling thresholds are the Vmax (CH1) readings at the stated load c
 
 VOUT falls faster at 1.0 A than at 0.1 A: approximately 35 µs to 40 µs compared with approximately 120 µs to 155 µs. This matches the datasheet, which states that the output fall time depends on the RC time constant of the load capacitance and load resistance. A higher load current discharges the output capacitance faster.
 
-At 1.0 A, VIN shows large ringing at the moment of turn-off. The datasheet (section 8.4.1) states that when the device interrupts current flow, the input inductance generates a positive voltage spike on the input. The captures with CH1 only show VOUT without the VIN trace. The ringing amplitude may also depend on the bench power supply, so these captures will be repeated with a different supply.
+At 1.0 A, VIN shows large ringing at the moment of turn-off. The datasheet (section 8.4.1) states that when the device interrupts current flow, the input inductance generates a positive voltage spike on the input. The captures with CH1 only show VOUT without the VIN trace, and VOUT appears clean at this resolution.. The ringing amplitude may also depend on the bench power supply, so these captures will be repeated with a different supply.
 
 #### UVLO9TRIP0.10 — falling threshold, H4 open, 0.1 A load
 
 [![UVLO falling threshold capture, H4 open, 0.1 A load, VOUT turns off at 6.57 V](captures/UVLO9TRIP0.10.png)](captures/UVLO9TRIP0.10.png)
 
-VOUT turns off at **6.57 V** (Vmax, CH1). VOUT reaches its final level approximately 120 µs after the trigger point. VIN shows brief ringing at the moment of turn-off.
+VOUT turns off at **6.57 V** (Vmax, CH1). VOUT reaches its final level approximately 120 µs after the trigger point. VIN shows brief ringing at the moment of turn-off. VOUT appears clean at this resolution.
 
 #### UVLO9TRIP1.00 — falling threshold, H4 open, 1.0 A load
 
@@ -145,13 +145,13 @@ VOUT turns off at **6.59 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 open, 1.0 A load, VOUT only](captures/UVLO9TRIP1.0A0.png)](captures/UVLO9TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that a positive voltage spike on the input does not generally appear at the output.
 
 #### UVLO12TRIP0.10 — falling threshold, H4 pins 1–2, 0.1 A load
 
 [![UVLO falling threshold capture, H4 pins 1–2, 0.1 A load, VOUT turns off at 9.91 V](captures/UVLO12TRIP0.10.png)](captures/UVLO12TRIP0.10.png)
 
-VOUT turns off at **9.91 V** (Vmax, CH1). VOUT reaches its final level approximately 145 µs after the trigger point. VIN shows brief ringing at the moment of turn-off.
+VOUT turns off at **9.91 V** (Vmax, CH1). VOUT reaches its final level approximately 145 µs after the trigger point. VIN shows brief ringing at the moment of turn-off. VOUT appears clean at this resolution.
 
 #### UVLO12TRIP1.00 — falling threshold, H4 pins 1–2, 1.0 A load
 
@@ -163,13 +163,13 @@ VOUT turns off at **9.91 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 pins 1–2, 1.0 A load, VOUT only](captures/UVLO12TRIP1.0A0.png)](captures/UVLO12TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, again demonstrating that a positive voltage spike on the input does not generally appear at the output.
 
 #### UVLO14TRIP0 — falling threshold, H4 pins 2–3, 0.1 A load
 
 [![UVLO falling threshold capture, H4 pins 2–3, 0.1 A load, VOUT turns off at 11.58 V](captures/UVLO14TRIP0.png)](captures/UVLO14TRIP0.png)
 
-VOUT turns off at **11.58 V** (Vmax, CH1). VOUT reaches its final level approximately 155 µs after the trigger point. VIN shows brief ringing at the moment of turn-off.
+VOUT turns off at **11.58 V** (Vmax, CH1). VOUT reaches its final level approximately 155 µs after the trigger point. VIN shows brief ringing at the moment of turn-off. VOUT appears clean at this resolution.
 
 ### 2.2 UVLO rising threshold (output turn-on)
 
@@ -251,7 +251,7 @@ VOUT falls from 11.78 V to 625 mV in **1.6 ms** (cursor ΔX).
 
 [![Current limit capture, 2.0 A nominal setting, 2.5 A load, VOUT and VIN, with ringing on VIN](captures/ILIM12V2.0B0.png)](captures/ILIM12V2.0B0.png)
 
-VIN shows ringing while VOUT falls. The ringing amplitude reduces once VOUT reaches its final level.
+VIN shows noise while VOUT falls. The noise amplitude reduces once VOUT reaches its final level.
 
 #### ILIM12V2.0B1 — load current 2.5 A, CH1 only
 
@@ -269,7 +269,7 @@ VOUT falls from 11.78 V to 750 mV in **1.675 ms** (cursor ΔX).
 
 [![Current limit capture, 2.5 A nominal setting, 3.0 A load, VOUT and VIN, with ringing on VIN](captures/ILIM12V2.5B0.png)](captures/ILIM12V2.5B0.png)
 
-VIN shows ringing throughout the capture. Its amplitude is larger than at the 1.5 A and 2.0 A nominal settings.
+VIN shows noise throughout the capture. Its amplitude is larger than at the 1.5 A and 2.0 A nominal settings.
 
 #### ILIM12V2.5B1 — load current 3.0 A, CH1 only
 
@@ -313,7 +313,7 @@ Vavg (M1) = **16.666 mV**.
 
 [![Voltage drop capture, 2 A load, M1 average 30.266 mV, with ringing on VIN](captures/VDROP2A0.png)](captures/VDROP2A0.png)
 
-Vavg (M1) = **30.266 mV**. VIN shows ringing at this load current, and the M1 trace shows more variation than at 0 A and 1 A.
+Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trace shows more variation than at 0 A and 1 A.
 
 ---
 
@@ -322,7 +322,7 @@ Vavg (M1) = **30.266 mV**. VIN shows ringing at this load current, and the M1 tr
 - **OVLO and UVLO thresholds:** all measured thresholds are within 0.07 V of the calculated typical values, and within the range calculated from the datasheet minimum and maximum thresholds.
 - **Effect of load current on turn-off:** load current does not measurably change the UVLO falling threshold (6.57 V at 0.1 A and 6.59 V at 1.0 A; 9.91 V at both currents). It does change how quickly VOUT falls after turn-off: approximately 35 µs to 40 µs at 1.0 A compared with approximately 120 µs to 155 µs at 0.1 A. This is consistent with the datasheet statement that fall time depends on the load capacitance and load resistance.
 - **Output turn-on:** VOUT rises at approximately 0.6 V/ms to 0.7 V/ms after every OVLO and UVLO turn-on. The value calculated from datasheet Equation 4 is 0.70 V/ms.
-- **Ringing on VIN:** VIN shows ringing at turn-off, which is largest at 1.0 A load. It also shows ringing during current limit and at 2 A steady load. Its source (bench power supply or eFuse) has not been identified.
+- **Ringing and noise on VIN:** VIN shows ringing at turn-off, which is largest at 1.0 A load, though ringing does not appear on VOUT in the vast majority of captures. It also shows noise during current limit and at 2 A steady load. The noise is likely due to a cheap bench power supply. Ringing (likely worsened by the power supply) has not yet been fully investigated.
 - **Current limit:** VOUT falls to approximately 0.6 V to 0.9 V in approximately 1.5 ms to 2.0 ms (measured with cursors) when the load current is set above the nominal current limit. The thresholds will be characterised in a separate document.
 
 ## Measurement limitations
