@@ -95,7 +95,7 @@ The output turns on again at **11.27 V** (Vmax, CH1). VOUT is still rising at th
 
 [![OVLO falling threshold capture, H3 pins 1–2, no load, showing ringing on VIN and VOUT shortly after turn-on](captures/OVLO12RECOVERDIST0.png)](captures/OVLO12RECOVERDIST0.png)
 
-A repeat of the capture above. The output turns on again at **11.24 V** (Vmax, CH1). Approximately 0.4 ms after the trigger point, VIN shows a burst of ringing, and a smaller disturbance appears on VOUT at the same time. The source of this ringing has not been identified. It will be captured again with a different bench power supply, to determine whether it an improves power supply reduces the amplitude.
+A repeat of the capture above. The output turns on again at **11.24 V** (Vmax, CH1). Approximately 0.4 ms after the trigger point, VIN shows a burst of ringing, and a smaller disturbance appears on VOUT at the same time. The source of this ringing has not been identified. It will be captured again with a different bench power supply, to determine whether an improved power supply eliminates it.
 
 #### OVLO14RECOVER0 — falling threshold, H3 pins 2–3, no load
 
