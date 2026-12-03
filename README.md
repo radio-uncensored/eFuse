@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **title** | M9OMS eFuse V1.0 |
-| **description** | A small standalone eFuse board (Texas Instruments TPS25970L) providing selectable current limit, overvoltage lockout (OVLO) and undervoltage lockout (UVLO) for QRP radios such as the QRP Labs QMX. Designed for use after the M9OMS VLDO V2.1 regulator, or with a USB-C PD supply. |
+| **description** | A small standalone eFuse board (Texas Instruments TPS25970L) providing selectable current limit, overvoltage lockout (OVLO) and undervoltage lockout (UVLO) for QRP radios such as the QRP Labs QMX. Designed for use post-regulator, or with a USB-C PD supply. |
 
 # M9OMS eFuse V1.0 — Current Limit, Overvoltage and Undervoltage Protection for QRP Radios
 
