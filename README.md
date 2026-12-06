@@ -131,7 +131,7 @@ Whether to modify the eFuse to mitigate the behaviour of USB-C ~~power supplies~
 
 - [Oscilloscope Measurements, Part 1](oscilloscope1.md): OVLO and UVLO thresholds (slowly ramped input), output turn-off and turn-on, preliminary current limit captures and voltage drop.
 - USB-C PD power bank load-release tests: preliminary, not published (see [Important: USB-C PD supplies](#important-usb-c-pd-supplies)).
-- QMX start-up on a USB-C PD supply: eFuse damaged; one video frame of the oscilloscope screen published (see [Important: USB-C PD supplies](#important-usb-c-pd-supplies)).
+- QMX start-up on a USB-C PD supply: eFuse damaged; one video frame of the oscilloscope screen published above.
 
 ## Future work
 
