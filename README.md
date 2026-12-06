@@ -17,7 +17,7 @@ The [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator) is
 
 The eFuse was designed mainly to provide this overcurrent protection without noticeably affecting the voltage drop and dropout voltage of the VLDO V2.1. Don, N2VGU, identified the TPS25970L, which has an ON resistance of 9.8 mΩ typical.
 
-The first release is a standalone board, so existing VLDO V2.1 users can add it. It may be integrated into a future VLDO V3.
+The first release will be a standalone board, so existing VLDO V2.1 users can add it. It may be integrated into a future VLDO V3.
 
 ---
 
@@ -120,7 +120,7 @@ The cause of the failure is under investigation.
 
 ### Summary
 
-USB-C PD power banks did not perform as well as bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
+USB-C PD power banks did not perform as well as the bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
 
 Whether to modify the eFuse to mitigate the behaviour of USB-C ~~power supplies~~ charging devices is under consideration.
 
