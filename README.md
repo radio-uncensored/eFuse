@@ -11,41 +11,6 @@ The M9OMS eFuse V1.0 is a 34.7 mm × 22.3 mm protection board based on the Texas
 
 ---
 
-## Important: USB-C PD supplies
-
-Preliminary bench tests show that USB-C PD power banks cannot be treated as a reliable supply for a QMX, with or without this eFuse. In one test, a QMX start-up on a USB-C PD supply damaged the eFuse.
-
-### Load release on USB-C PD power banks
-
-- **Test conditions:** two different USB-C power banks, a USB-C PD trigger cable set to 12 V, OVLO set to H3 pins 1–2 (12.33 V), and an electronic load.
-- **Result:** on every load release above 800 mA, the supply voltage overshot and OVLO turned the output off. OVLO responded in under 1 µs, but the recorded Vmax was consistently above 13 V.
-- **With a capacitor added** at the output of the trigger cable, the overshoot reduced to approximately 12.6 V.
-- The electronic load itself introduces disturbances on load release.
-
-### QMX start-up on a USB-C PD supply: eFuse damaged
-
-- **Conditions:** USB-C PD supply at 12 V. Load: QMX at start-up. H3 pins 1–2 (OVLO 12.33 V), H4 pins 1–2 (UVLO 9.91 V), H2 open (current limit 1.47 A). Oscilloscope and probes as in [Part 1](oscilloscope1.md#test-setup-and-conditions): CH1 (yellow) = VOUT, CH2 (blue) = VIN, 2 V/div, 1 µs/div, trigger CH1 rising at 12.20 V.
-- **Result:** the eFuse failed short, with a resistance of approximately 4 Ω between IN and OUT.
-- **Capture:** the oscilloscope capture was not saved. The image below is a frame from a video recording of the oscilloscope screen.
-
-[![QMX start-up on a USB-C PD supply: VIN and VOUT fall from 12 V to approximately 1 V, then spike above 14 V; eFuse damaged](captures/PDQMXSTART_PHOTO0.png)](captures/PDQMXSTART_PHOTO0.png)
-
-Observations (approximate, read from the graticule):
-
-- VIN and VOUT fall together from 12 V to approximately 1–3 V in under 1 µs.
-- VIN then rises above the top of the screen. VOUT also exceeds the top of the screen: the Vmax (CH1) reading of 14.062 V is limited by the vertical scale, so the actual peaks of VIN and VOUT are not known.
-- The VIN fall rate is approximately 14 V/µs to 16 V/µs. The datasheet absolute maximum input voltage falling slew rate (SR_IN(F)) is 10 V/µs.
-
-The cause of the failure is under investigation.
-
-### Summary
-
-USB-C PD supplies are not designed for tight output regulation. A dedicated regulator or bench power supply performs better. The load-release captures and capacitor values have not been published, because they were preliminary bench tests.
-
-Whether to modify the eFuse to mitigate the behaviour of USB-C charging devices is under consideration.
-
----
-
 ## Background
 
 The [M9OMS VLDO V2.1](https://github.com/radio-uncensored/qrp-vldo-regulator) is a very low dropout linear regulator for QRP radios. Users of the VLDO V2.1 asked for current limiting. The QRP Labs QMX manual does not state that a current limit is necessary, except when powering up a new build for the first time, but some members of the community requested one to protect the QMX during a fault, or to reduce the damage a fault can cause.
@@ -125,6 +90,42 @@ UVLO is optional. If it is not needed, leave H4 open (the lowest setting).
 Connect the eFuse IN pads to the VLDO V2.1 output and the eFuse OUT pads to the radio. Set H3 to the OVLO setting that matches the VLDO output voltage. OVLO then turns the output off if the regulator output rises above its set point.
 
 ---
+
+## Important: USB-C PD supplies
+
+Preliminary bench tests show that USB-C PD power banks cannot be treated as a reliable supply for a QMX with this eFuse. In one test, QMX start-up with a USB-C PD supply caused a voltage spike, damaging the eFuse.
+
+### QMX start-up on a USB-C PD supply:
+
+- **Conditions:** USB-C PD supply at 12 V. Load: QMX at start-up. H3 pins 1–2 (OVLO 12.33 V), H4 pins 1–2 (UVLO 9.91 V), H2 open (current limit 1.47 A). Oscilloscope and probes as in [Part 1](oscilloscope1.md#test-setup-and-conditions): CH1 (yellow) = VOUT, CH2 (blue) = VIN, 2 V/div, 1 µs/div, trigger CH1 rising at 12.20 V.
+- **Result:** the eFuse failed short, with a resistance of approximately 4 Ω between IN and OUT.
+- **Capture:** the image below is a frame from a video recording of the oscilloscope screen.
+
+[![QMX start-up on a USB-C PD supply: VIN and VOUT fall from 12 V to approximately 1 V, then spike above 14 V; eFuse damaged](captures/PDQMXSTART_PHOTO0.png)](captures/PDQMXSTART_PHOTO0.png)
+
+Observations (approximate, read from the graticule):
+
+- VIN and VOUT fall together from 12 V to approximately 1–3 V in under 1 µs.
+- VIN then rises above the top of the screen. VOUT also exceeds the top of the screen: the Vmax (CH1) reading of 14.062 V is limited by the vertical scale, so the actual peaks of VIN and VOUT are not known.
+- The VIN fall rate is approximately 14 V/µs to 16 V/µs. The datasheet absolute maximum input voltage falling slew rate (SR_IN(F)) is 10 V/µs.
+
+The cause of the failure is under investigation.
+
+### Load release on USB-C PD power banks
+
+- **Test conditions:** two different USB-C power banks, a USB-C PD trigger cable set to 12 V, OVLO set to H3 pins 1–2 (12.33 V), and an electronic load.
+- **Result:** on every load release > 900 mA, the supply voltage overshot and OVLO turned the output off. OVLO responded in under 1 µs, but the recorded Vmax was consistently above 13 V.
+- **With a capacitor added** at the output of the trigger cable, the overshoot reduced to approximately 12.6 V.
+- The electronic load itself may introduce a transient on load release, though this did not trip OVLO when using a bench power supply.
+
+### Summary
+
+USB-C PD supplies did not perform as well as bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
+
+Whether to modify the eFuse to mitigate the behaviour of USB-C ~~power supplies~~ charging devices is under consideration.
+
+---
+
 
 ## Measurements so far
 
