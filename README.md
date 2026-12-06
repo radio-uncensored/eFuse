@@ -93,7 +93,7 @@ Connect the eFuse IN pads to the VLDO V2.1 output and the eFuse OUT pads to the 
 
 ## Important: USB-C PD supplies
 
-Preliminary bench tests show that USB-C PD power banks cannot be treated as a reliable supply for a QMX, or at least with this eFuse prototype. In one test, QMX start-up with a USB-C PD supply caused a voltage spike, damaging the eFuse.
+The eFuse has primarily been designed to complement the VLDO V2.1. Regardless, it was tested with USB-C PD at 12 V - due to the popularity of this method of powering the QMX. Preliminary bench tests show that USB-C PD power banks cannot be treated as a reliable supply for a QMX with this eFuse prototype. In one test, QMX start-up with a USB-C PD supply caused a voltage spike, damaging the eFuse.
 
 ### QMX start-up with a USB-C PD supply:
 
