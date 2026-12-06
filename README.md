@@ -98,7 +98,7 @@ Preliminary bench tests show that USB-C PD power banks cannot be treated as a re
 ### QMX start-up on a USB-C PD supply:
 
 - **Conditions:** USB-C PD supply at 12 V. Load: QMX at start-up. H3 pins 1–2 (OVLO 12.33 V), H4 pins 1–2 (UVLO 9.91 V), H2 open (current limit 1.47 A). Oscilloscope and probes as in [Part 1](oscilloscope1.md#test-setup-and-conditions): CH1 (yellow) = VOUT, CH2 (blue) = VIN, 2 V/div, 1 µs/div, trigger CH1 rising at 12.20 V.
-- **Result:** the eFuse failed short, with a resistance of approximately 4 Ω between IN and OUT.
+- **Result:** the eFuse failed short, with a resistance of approximately 3.5 Ω between IN and OUT.
 - **Capture:** the image below is a frame from a video recording of the oscilloscope screen.
 
 [![QMX start-up on a USB-C PD supply: VIN and VOUT fall from 12 V to approximately 1 V, then spike above 14 V; eFuse damaged](captures/PDQMXSTART_PHOTO0.png)](captures/PDQMXSTART_PHOTO0.png)
@@ -120,7 +120,7 @@ The cause of the failure is under investigation.
 
 ### Summary
 
-USB-C PD supplies did not perform as well as bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
+USB-C PD power banks did not perform as well as bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
 
 Whether to modify the eFuse to mitigate the behaviour of USB-C ~~power supplies~~ charging devices is under consideration.
 
