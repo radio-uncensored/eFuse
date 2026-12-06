@@ -9,6 +9,8 @@ This page presents oscilloscope captures of the M9OMS eFuse V1.0. It covers the 
 
 The current limit thresholds are not characterised on this page. They will be measured more accurately in a separate document.
 
+All OVLO and UVLO thresholds on this page were measured with a slowly ramped input voltage. The response to fast input transients will differ and has not yet been characterised.
+
 > All captures were taken on one production-representative V1.0 board, fitted with the production bill of materials (see the [README](README.md)). The OVLO and UVLO resistor values may change in a later revision, based on feedback.
 
 ---
@@ -127,7 +129,7 @@ The measured falling thresholds are the Vmax (CH1) readings at the stated load c
 
 VOUT falls faster at 1.0 A than at 0.1 A: approximately 35 µs to 40 µs compared with approximately 120 µs to 155 µs. This matches the datasheet, which states that the output fall time depends on the RC time constant of the load capacitance and load resistance. A higher load current discharges the output capacitance faster.
 
-At 1.0 A, VIN shows large ringing at the moment of turn-off. The datasheet (section 8.4.1) states that when the device interrupts current flow, the input inductance generates a positive voltage spike on the input. The captures with CH1 only show VOUT without the VIN trace, and VOUT appears clean at this resolution.. The ringing amplitude may also depend on the bench power supply, so these captures will be repeated with a different supply.
+At 1.0 A, VIN shows large ringing at the moment of turn-off. The datasheet (section 8.4.1) states that when the device interrupts current flow, the input inductance generates a positive voltage spike on the input. The captures with CH1 only show VOUT without the VIN trace, and VOUT appears clean at this resolution. The ringing amplitude may also depend on the bench power supply, so these captures will be repeated with a different supply.
 
 #### UVLO9TRIP0.10 — falling threshold, H4 open, 0.1 A load
 
@@ -145,7 +147,7 @@ VOUT turns off at **6.59 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 open, 1.0 A load, VOUT only](captures/UVLO9TRIP1.0A0.png)](captures/UVLO9TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that a positive voltage spike on the input does not generally appear at the output.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that the positive voltage spike on the input did not appear at the output during turn-off.
 
 #### UVLO12TRIP0.10 — falling threshold, H4 pins 1–2, 0.1 A load
 
@@ -163,7 +165,7 @@ VOUT turns off at **9.91 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 pins 1–2, 1.0 A load, VOUT only](captures/UVLO12TRIP1.0A0.png)](captures/UVLO12TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, again demonstrating that a positive voltage spike on the input does not generally appear at the output.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, again demonstrating that the positive voltage spike on the input did not appear at the output during turn-off.
 
 #### UVLO14TRIP0 — falling threshold, H4 pins 2–3, 0.1 A load
 
@@ -249,7 +251,7 @@ VOUT falls from 11.78 V to 625 mV in **1.6 ms** (cursor ΔX).
 
 #### ILIM12V2.0B0 — load current 2.5 A, CH1 and CH2
 
-[![Current limit capture, 2.0 A nominal setting, 2.5 A load, VOUT and VIN, with ringing on VIN](captures/ILIM12V2.0B0.png)](captures/ILIM12V2.0B0.png)
+[![Current limit capture, 2.0 A nominal setting, 2.5 A load, VOUT and VIN, with noise on VIN](captures/ILIM12V2.0B0.png)](captures/ILIM12V2.0B0.png)
 
 VIN shows noise while VOUT falls. The noise amplitude reduces once VOUT reaches its final level.
 
@@ -267,7 +269,7 @@ VOUT falls from 11.78 V to 750 mV in **1.675 ms** (cursor ΔX).
 
 #### ILIM12V2.5B0 — load current 3.0 A, CH1 and CH2
 
-[![Current limit capture, 2.5 A nominal setting, 3.0 A load, VOUT and VIN, with ringing on VIN](captures/ILIM12V2.5B0.png)](captures/ILIM12V2.5B0.png)
+[![Current limit capture, 2.5 A nominal setting, 3.0 A load, VOUT and VIN, with noise on VIN](captures/ILIM12V2.5B0.png)](captures/ILIM12V2.5B0.png)
 
 VIN shows noise throughout the capture. Its amplitude is larger than at the 1.5 A and 2.0 A nominal settings.
 
@@ -311,7 +313,7 @@ Vavg (M1) = **16.666 mV**.
 
 #### VDROP2A0 — 2 A load
 
-[![Voltage drop capture, 2 A load, M1 average 30.266 mV, with ringing on VIN](captures/VDROP2A0.png)](captures/VDROP2A0.png)
+[![Voltage drop capture, 2 A load, M1 average 30.266 mV, with noise on VIN](captures/VDROP2A0.png)](captures/VDROP2A0.png)
 
 Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trace shows more variation than at 0 A and 1 A.
 
@@ -322,7 +324,7 @@ Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trac
 - **OVLO and UVLO thresholds:** all measured thresholds are within 0.07 V of the calculated typical values, and within the range calculated from the datasheet minimum and maximum thresholds.
 - **Effect of load current on turn-off:** load current does not measurably change the UVLO falling threshold (6.57 V at 0.1 A and 6.59 V at 1.0 A; 9.91 V at both currents). It does change how quickly VOUT falls after turn-off: approximately 35 µs to 40 µs at 1.0 A compared with approximately 120 µs to 155 µs at 0.1 A. This is consistent with the datasheet statement that fall time depends on the load capacitance and load resistance.
 - **Output turn-on:** VOUT rises at approximately 0.6 V/ms to 0.7 V/ms after every OVLO and UVLO turn-on. The value calculated from datasheet Equation 4 is 0.70 V/ms.
-- **Ringing and noise on VIN:** VIN shows ringing at turn-off, which is largest at 1.0 A load, though ringing does not appear on VOUT in the vast majority of captures. It also shows noise during current limit and at 2 A steady load. The noise is likely due to a cheap bench power supply. Ringing (likely worsened by the power supply) has not yet been fully investigated.
+- **Ringing and noise on VIN:** VIN shows ringing at turn-off, which is largest at 1.0 A load, though ringing does not appear on VOUT in the vast majority of captures. It also shows noise during current limit and at 2 A steady load. The noise is likely due to a low-cost bench power supply. Ringing (likely worsened by the power supply) has not yet been fully investigated.
 - **Current limit:** VOUT falls to approximately 0.6 V to 0.9 V in approximately 1.5 ms to 2.0 ms (measured with cursors) when the load current is set above the nominal current limit. The thresholds will be characterised in a separate document.
 
 ## Measurement limitations
@@ -333,8 +335,9 @@ Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trac
 - **Electronic load:** the low-cost electronic load's current setting accuracy has not been verified. This is why the current limit thresholds will be measured again in a separate document. In the OVLO and UVLO captures, the load did not visibly affect the VOUT trace at the vertical scales used.
 - **Probe grounding:** the long probe ground lead adds inductance to the measurement, which can add ringing to fast edges.
 - **Approximate times:** apart from the ILIM cursor measurements, all times on this page are approximations read from the graticule. The point at which VOUT "reaches its final level" is a visual judgement.
-- **Voltage drop:** the voltage drop readings are a few millivolts on channels set to 2 V/div, and include a 3.6 mV offset between the channels. They are approximate. The 2 A reading is also affected by ringing on VIN.
+- **Voltage drop:** the voltage drop readings are a few millivolts on channels set to 2 V/div, and include a 3.6 mV offset between the channels. They are approximate. The 2 A reading is also affected by noise on VIN.
 - **Bandwidth:** no bandwidth limit was enabled, so the traces include noise across the full instrument bandwidth.
+- **Input edge rate:** the OVLO and UVLO thresholds were measured with a slowly ramped VIN. Results with fast input transients will differ; these require separate testing.
 
 ## References
 
