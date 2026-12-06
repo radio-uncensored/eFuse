@@ -93,11 +93,11 @@ Connect the eFuse IN pads to the VLDO V2.1 output and the eFuse OUT pads to the 
 
 ## Important: USB-C PD supplies
 
-Preliminary bench tests show that USB-C PD power banks cannot be treated as a reliable supply for a QMX with this eFuse. In one test, QMX start-up with a USB-C PD supply caused a voltage spike, damaging the eFuse.
+Preliminary bench tests show that USB-C PD power banks cannot be treated as a reliable supply for a QMX, or at least with this eFuse prototype. In one test, QMX start-up with a USB-C PD supply caused a voltage spike, damaging the eFuse.
 
-### QMX start-up on a USB-C PD supply:
+### QMX start-up with a USB-C PD supply:
 
-- **Conditions:** USB-C PD supply at 12 V. Load: QMX at start-up. H3 pins 1–2 (OVLO 12.33 V), H4 pins 1–2 (UVLO 9.91 V), H2 open (current limit 1.47 A). Oscilloscope and probes as in [Part 1](oscilloscope1.md#test-setup-and-conditions): CH1 (yellow) = VOUT, CH2 (blue) = VIN, 2 V/div, 1 µs/div, trigger CH1 rising at 12.20 V.
+- **Conditions:** USB-C PD power bank at 12 V. Load: QMX at start-up. H3 pins 1–2 (OVLO 12.33 V), H4 pins 1–2 (UVLO 9.91 V), H2 open (current limit 1.47 A). Oscilloscope and probes as in [Part 1](oscilloscope1.md#test-setup-and-conditions): CH1 (yellow) = VOUT, CH2 (blue) = VIN, 2 V/div, 1 µs/div, trigger CH1 rising at 12.20 V.
 - **Result:** the eFuse failed short, with a resistance of approximately 3.5 Ω between IN and OUT.
 - **Capture:** the image below is a frame from a video recording of the oscilloscope screen.
 
@@ -120,9 +120,9 @@ The cause of the failure is under investigation.
 
 ### Summary
 
-USB-C PD power banks did not perform as well as the bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
+The USB-C PD power banks did not perform as well as the bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
 
-Whether to modify the eFuse to mitigate the behaviour of USB-C ~~power supplies~~ charging devices is under consideration.
+Whether to modify the eFuse to mitigate the behaviour of USB-C charging devices is under consideration - the prototype has been designed around the VLDO V2.1, which had good regulation.
 
 ---
 
