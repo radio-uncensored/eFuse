@@ -47,7 +47,7 @@ Measured values are from one production-representative V1.0 board. See [Oscillos
 
 OVLO and UVLO thresholds were measured with a slowly ramped input voltage. The response to fast input transients has not yet been characterised.
 
-After a thermal shutdown, the board restarts as soon as power is cycled; no cooling period was needed in testing.
+After a thermal shutdown, the board restarts soon after power is cycled; long cooling periods were not needed during testing.
 
 ---
 
@@ -122,7 +122,7 @@ The cause of the failure is under investigation.
 
 USB-C PD power banks did not perform as well as the bench power supply in this test. The load-release captures and capacitor values have not been published because these were preliminary bench tests.
 
-Whether to modify the eFuse to mitigate the behaviour of USB-C charging devices is under consideration - the prototype has been designed around the VLDO V2.1, which had good regulation.
+Whether to modify the eFuse to mitigate the behaviour of USB-C charging devices is under consideration - the prototype has been designed around the VLDO V2.1, which has good regulation.
 
 ---
 
@@ -140,7 +140,7 @@ Whether to modify the eFuse to mitigate the behaviour of USB-C charging devices 
 - Repeat the captures that show ringing on VIN with a different bench power supply.
 - Update the H2, H3 and H4 silkscreen labels.
 - Investigate the cause of the eFuse failure at QMX start-up on a USB-C PD supply.
-- Decide whether to modify the board to mitigate poor power supplies such as USB-C PD.
+- Decide whether to modify the board to accommodate USB-C PD - this may require a dedicated board to mitigate loose regulation.
 
 ---
 
