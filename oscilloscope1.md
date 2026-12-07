@@ -11,24 +11,24 @@ The current limit thresholds are not characterised on this page. They will be me
 
 All OVLO and UVLO thresholds on this page were measured with a slowly ramped input voltage. The response to fast input transients will differ and has not yet been characterised.
 
-> All captures were taken on one production-representative V1.0 board, fitted with the production bill of materials (see the [README](README.md)). The OVLO and UVLO resistor values may change in a later revision, based on feedback.
+> All captures were taken on one production-representative V1.0 board (see the [README](README.md)). The OVLO and UVLO resistor values may change in a later revision.
 
 ---
 
 ## Test setup and conditions
 
-- **Board:** M9OMS eFuse V1.0, one production-representative board, fitted with the production bill of materials (see the [README](README.md)).
+- **Board:** M9OMS eFuse V1.0, one production-representative board, fitted with the production BOM (see the [README](README.md)).
 - **Device:** Texas Instruments TPS25970LRPWR eFuse.
 - **Input:** QJE PS3005 bench power supply. VIN was raised or lowered slowly with the supply's fine control to find each threshold.
 - **Load:** low-cost electronic load (make and model not recorded), constant-current (CC) mode. The load current is stated for each capture.
 - **Measurement points:** VIN and VOUT pads on the eFuse board.
-- **Header settings:** the V1.0 silkscreen labels for H2, H3 and H4 show values from before the bill of materials was updated. This page refers to each setting by its jumper position (open, pins 1–2 or pins 2–3) and its calculated value.
+- **Header settings:** the V1.0 silkscreen labels for H2, H3 and H4 show values from before the BOM was updated. This page refers to each setting by its jumper position (open, pins 1–2 or pins 2–3) and its calculated value.
 - **Oscilloscope:** Rigol DHO804.
-- **Bandwidth limit:** none enabled (full instrument bandwidth).
-- **Probes:** 10x passive probes with hook tips and the long probe ground lead. Two probes were connected to the board at the same time, so ground springs could not be used.
+- **Bandwidth limit:** none enabled.
+- **Probes:** 10x passive probes with hook tips and probe ground lead. Ground springs could not be used.
 - **Channels:** CH1 (yellow) = VOUT. CH2 (blue) = VIN.
 - **Coupling:** DC coupling on both channels.
-- **Vertical and horizontal scales:** adjusted for each capture to show the event clearly. Read the scale settings shown on each capture.
+- **Vertical and horizontal scales:** adjusted for each capture to show the event clearly. Scale shown on each capture.
 - **Measurements shown on the captures:** Vmax (CH1) is the oscilloscope's automatic maximum voltage measurement of VOUT. Time intervals are given only where cursors were used. All other times on this page are approximations read from the graticule.
 
 ---
@@ -147,7 +147,7 @@ VOUT turns off at **6.59 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 open, 1.0 A load, VOUT only](captures/UVLO9TRIP1.0A0.png)](captures/UVLO9TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that the positive voltage spike on the input did not appear at the output during turn-off.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that the voltage spike on the input did not appear at the output during turn-off.
 
 #### UVLO12TRIP0.10 — falling threshold, H4 pins 1–2, 0.1 A load
 
@@ -253,7 +253,7 @@ VOUT falls from 11.78 V to 625 mV in **1.6 ms** (cursor ΔX).
 
 [![Current limit capture, 2.0 A nominal setting, 2.5 A load, VOUT and VIN, with noise on VIN](captures/ILIM12V2.0B0.png)](captures/ILIM12V2.0B0.png)
 
-VIN shows noise while VOUT falls. The noise amplitude reduces once VOUT reaches its final level.
+VIN exhibits noise while VOUT falls. The noise amplitude reduces once VOUT reaches its final level.
 
 #### ILIM12V2.0B1 — load current 2.5 A, CH1 only
 
@@ -271,13 +271,13 @@ VOUT falls from 11.78 V to 750 mV in **1.675 ms** (cursor ΔX).
 
 [![Current limit capture, 2.5 A nominal setting, 3.0 A load, VOUT and VIN, with noise on VIN](captures/ILIM12V2.5B0.png)](captures/ILIM12V2.5B0.png)
 
-VIN shows noise throughout the capture. Its amplitude is larger than at the 1.5 A and 2.0 A nominal settings.
+VIN exhibits noise throughout the capture. Its amplitude is larger than at the 1.5 A and 2.0 A nominal settings.
 
 #### ILIM12V2.5B1 — load current 3.0 A, CH1 only
 
 [![Current limit capture, 2.5 A nominal setting, 3.0 A load, VOUT only](captures/ILIM12V2.5B1.png)](captures/ILIM12V2.5B1.png)
 
-With the VIN trace removed, VOUT also shows more trace noise at this setting than at the 1.5 A nominal setting.
+With the VIN trace removed, VOUT also exhibits more trace noise at this setting than at the 1.5 A nominal setting.
 
 #### ILIM12V2.5B2 — load current 3.0 A, CH1 with cursors
 
@@ -315,7 +315,7 @@ Vavg (M1) = **16.666 mV**.
 
 [![Voltage drop capture, 2 A load, M1 average 30.266 mV, with noise on VIN](captures/VDROP2A0.png)](captures/VDROP2A0.png)
 
-Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trace shows more variation than at 0 A and 1 A.
+Vavg (M1) = **30.266 mV**. VIN exhibits noise at this load current, and the M1 trace shows more variation than at 0 A and 1 A.
 
 ---
 
@@ -324,14 +324,14 @@ Vavg (M1) = **30.266 mV**. VIN shows noise at this load current, and the M1 trac
 - **OVLO and UVLO thresholds:** all measured thresholds are within 0.07 V of the calculated typical values, and within the range calculated from the datasheet minimum and maximum thresholds.
 - **Effect of load current on turn-off:** load current does not measurably change the UVLO falling threshold (6.57 V at 0.1 A and 6.59 V at 1.0 A; 9.91 V at both currents). It does change how quickly VOUT falls after turn-off: approximately 35 µs to 40 µs at 1.0 A compared with approximately 120 µs to 155 µs at 0.1 A. This is consistent with the datasheet statement that fall time depends on the load capacitance and load resistance.
 - **Output turn-on:** VOUT rises at approximately 0.6 V/ms to 0.7 V/ms after every OVLO and UVLO turn-on. The value calculated from datasheet Equation 4 is 0.70 V/ms.
-- **Ringing and noise on VIN:** VIN shows ringing at turn-off, which is largest at 1.0 A load, though ringing does not appear on VOUT in the vast majority of captures. It also shows noise during current limit and at 2 A steady load. The noise is likely due to a low-cost bench power supply. Ringing (likely worsened by the power supply) has not yet been fully investigated.
+- **Ringing and noise on VIN:** VIN exhibits ringing at turn-off, which is largest at 1.0 A load, though ringing does not appear on VOUT in the vast majority of captures. It also exhibits noise during current limit and at 2 A steady load. The noise is likely due to a low-cost bench power supply. Ringing (likely worsened by the power supply) has not yet been fully investigated.
 - **Current limit:** VOUT falls to approximately 0.6 V to 0.9 V in approximately 1.5 ms to 2.0 ms (measured with cursors) when the load current is set above the nominal current limit. The thresholds will be characterised in a separate document.
 
 ## Measurement limitations
 
 - **Single board:** all captures were taken on one production-representative V1.0 board. Results from other boards may differ within component tolerances.
 - **Threshold readings:** the measured thresholds are Vmax (CH1) readings. Vmax includes trace noise, so each reading is approximate. The step size of the bench power supply's fine control was not recorded.
-- **Bench power supply:** the QJE PS3005 output shows ringing in several captures. **Captures with visible ringing on VIN will be repeated with a different bench power supply**, to find whether the ringing comes from the supply or from the eFuse. Increased noise at higher currents is a known characteristic of this power supply - repeating a few additional measurements will help to confirm this power supply as the source.
+- **Bench power supply:** the QJE PS3005 output exhibits ringing in several captures. **Captures with visible ringing on VIN will be repeated with a different bench power supply**, to find whether the ringing comes from the supply or from the eFuse. Increased noise at higher currents is a known characteristic of this power supply - repeating a few additional measurements will help to confirm this power supply as the source.
 - **Electronic load:** the low-cost electronic load's current setting accuracy has not been verified. This is why the current limit thresholds will be measured again in a separate document. In the OVLO and UVLO captures, the load did not visibly affect the VOUT trace at the vertical scales used.
 - **Probe grounding:** the long probe ground lead adds inductance to the measurement, which can add ringing to fast edges.
 - **Approximate times:** apart from the ILIM cursor measurements, all times on this page are approximations read from the graticule. The point at which VOUT "reaches its final level" is a visual judgement.
