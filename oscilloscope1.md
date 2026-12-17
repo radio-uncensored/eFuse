@@ -147,7 +147,7 @@ VOUT turns off at **6.59 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 open, 1.0 A load, VOUT only](captures/UVLO9TRIP1.0A0.png)](captures/UVLO9TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that the voltage spike on the input did not appear at the output during turn-off.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, demonstrating that ringing on the input did not appear at the output during turn-off.
 
 #### UVLO12TRIP0.10 — falling threshold, H4 pins 1–2, 0.1 A load
 
@@ -165,7 +165,7 @@ VOUT turns off at **9.91 V** (Vmax, CH1). VOUT reaches its final level approxima
 
 [![UVLO falling threshold capture, H4 pins 1–2, 1.0 A load, VOUT only](captures/UVLO12TRIP1.0A0.png)](captures/UVLO12TRIP1.0A0.png)
 
-The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, again demonstrating that the positive voltage spike on the input did not appear at the output during turn-off.
+The same event as the capture above, with CH1 (VOUT) only. VOUT appears clean at this resolution, again demonstrating that ringing on the input did not appear at the output during turn-off.
 
 #### UVLO14TRIP0 — falling threshold, H4 pins 2–3, 0.1 A load
 
@@ -219,7 +219,7 @@ These captures show the eFuse output response when the load current is set above
 | Pins 1–2 | 2.0 A | 1.95 A | 2.5 A | 1.675 ms | 750 mV |
 | Pins 2–3 | 2.5 A | 2.50 A | 3.0 A | 1.54 ms | 906.2 mV |
 
-The fall time is the cursor interval ΔX, from the start of the VOUT fall (cursor AX, 11.78 V) to the point where VOUT reaches its final level (cursor BX). With the load still drawing current, VOUT settles at approximately 0.6 V to 0.9 V rather than 0 V. This interval is not the overcurrent blanking interval (tITIMER) or the current limit response time (tLIM) given in the datasheet. The start of the overload is not shown on these captures, so those times cannot be measured from them.
+The fall time is the cursor interval ΔX, from the start of the VOUT fall (cursor AX, 11.78 V) to the point where VOUT reaches its final level (cursor BX). With the load still drawing current, VOUT settles at approximately 0.6 V to 0.9 V rather than 0 V. This interval is not the overcurrent blanking interval (tITIMER) or the current limit response time (tLIM) given in the datasheet. The start of the overload is not shown on these captures - those times cannot be measured from them.
 
 ### 3.1 H2 open (nominal current limit 1.5 A)
 
