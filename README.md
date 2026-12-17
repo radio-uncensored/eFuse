@@ -110,6 +110,7 @@ Observations (approximate, read from the graticule):
 - The VIN fall rate is approximately 14 V/µs to 16 V/µs. The datasheet absolute maximum input voltage falling slew rate (SR_IN(F)) is 10 V/µs.
 
 The cause of the failure is under investigation.
+**UPDATE 17/12/26:** The QFN package was removed from the PCB, confirming a short in the TPS25970L. The PCB and other components had not failed. The transient likely exceeded the component's AML.
 
 ### Load release on USB-C PD power banks
 
